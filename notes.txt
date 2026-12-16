@@ -1,0 +1,205 @@
+- we made a movie card 
+- we renedered it with props from App.tsx
+- implemented conditional rendering ?:
+- made home page, took an array of movies, used map to iterate over the array and 
+passing each movie as a prop to the MovieCard file, having it rendered on screen
+- made a form to accept what user is searching
+- using useState in home.tsx , it will store what user types as input
+- so whenever we have a form - we should have a state to use that value in any logic we want
+- so when we change the state home component is going to rerender
+- to let us type in the search bar - we use e.target.value and pass it in setsearchquery 
+function 
+- Flow: When we type in the input element it is passed to the setsearchquery function
+so the state is updated and the webpage is rendered(it is shown that we are typing 
+something)
+- we can use the state in handle submit because the value is stored in the state
+- after clicking submit button , what is typed is cleared that is because submit button 
+by default will refresh the page , so to prevent that we can write e.preventDefault()
+so that it avoids the default behaviour
+- we can setsearchquery to empty ourselves as well
+- if u ever want to explain state to someone explain it by input element
+- now we only wnat those movies to appear on home page what we have searched for
+- in the map fucntion we can use the conditional rendering meaning it will only show 
+the movies that starts with search query
+- so as we are typing the state is getting updated and that component is getting rendered
+- SO if we use a value and when its is changed and we dont store it in the state and the value
+is changed its value gets lost as soon as the component is re-ran because
+it gets redefined completely from scratch, so if we want the state to persist 
+-its only persistant if we havent refreshed the page
+- instead of conditional rendering we are going to use the api
+-FOR ROUTING PAGES
+- we are going to route the main.tsx app in a browserRouter from react router dom
+- then we go to app.tsx and we can create a router and this router allows us to define
+where we should go and which component to show on screen based on the / route that we go to
+-input Route and Routes form the react router dom 
+and routes will contain the Route elements which will have path in which we set the route
+we want our component to be accessed by an the element specifying which component will be 
+rendered on this slash route
+- NAVBAR- nw we make the navbar component so its easier to access the pages
+we use Link from react router dom to make links to the route
+- Now we do CSS STYLING - downloaded css files
+- Now we are going to fetch the movies using an API, we use useeffect which runs right when
+component loads
+- get the api key form the movie website 
+- Its usualy a good practice to create a seperate file that contains all of your API calls so 
+that you can keep all the networking operations or stuff related to the API in a seperate 
+file and find it easily
+- We can perform many operations using the url but we are just going to perform two 
+functions , searching for movies and displaying todays popoular movies
+-fetch is a fucntion which is used to send network request
+-we send apikey in fecth to confirm that we are authorised to send this request
+-The API key identifies your application and allows the API provider to authenticate or authorise your request.
+
+-The base URL is the root address of the API server.
+For example:
+https://api.themoviedb.org/3
+This is the server address where your requests are sent.
+
+-An endpoint specifies the particular resource or operation you want to access.
+For example:
+/movie/popular
+This tells the API that you want popular movies.
+
+-.json() parses the response body from JSON format into a 
+JavaScript object so you can access its data.
+
+-encodeURIComponent()- Converts special characters in the search query into URL-safe encoding.
+For example, "Spider Man" becomes "Spider%20Man".
+This ensures the search term can safely be included in a URL.
+
+-Now we use USEEFFECT
+-useEffect is a reat hok used to perorm sideeffects in a component 
+ a side effect is an operation that happens outside the normal process of calculating and
+ rendering jsx 
+ for eg- fetching from an api, setting up a timer,Adding event listener
+
+ If the operation is handled by directly calling the api.ts functions in Home.tsx
+ for example we are fetching from an api
+ the data will be fetched again and again on every rerender of the component resulting in
+ multiple fetches
+
+ this is why we use useeffect
+
+It accepts two main arguments:
+1. A callback function containing the side effect.
+2. A dependency array that determines when the effect should run again.
+
+Case 1: Empty dependency array []- Runs after the component initially mounts. 
+It won't rerun for ordinary state or prop changes.
+
+Case 2: Dependency array with a variable - Runs after the initial mount and whenever 
+variable in dependency array changes.
+
+Case 3: No dependency array - Runs after every render that commits.
+
+Working:: 1. User opens the Home page.
+2. React renders the component. [no movies array]
+3. useEffect runs.
+4. loadMovies() calls your movie API.
+5. API returns movie data.
+6. setMovies(data) updates the state.
+7. React renders again and displays the movies.
+
+When I say React renders the component, I mean React executes your Home function and 
+calculates what the UI should look like based on its current state and props.
+
+React re-executes the entire Home component function during a render, not just the part 
+containing movies.map().
+
+However, React doesn't necessarily recreate every DOM element. It compares the new 
+result with the previous one and updates only the necessary parts of the actual DOM.
+
+-ABOUT TYPESCRIPT - i had to change api.js to api.ts
+because Your Home.tsx is importing a JavaScript file (api.js). TypeScript doesn't know 
+the types of the functions exported from that JS file, so it treats the module as any. 
+
+interfaces don't need to correspond to variables declared in the file. 
+They describe the shape of the data that your functions receive or return. - so we put 
+interface in the api.ts file as well even when we are not using any kind of variable
+
+- It is a common practice when loading something from an API to load two variables
+one to store the loading state and other to any potential error
+
+- We wrote the useeffect code for loading popular movies and put necessary typescript there 
+-movie.poster_path alone gives you the image path returned by TMDB, for example:
+"/abc123.jpg"
+
+- if we just want to release year to show we can do 
+ <p>{movie.release_date?.split('-)[0]}</p>
+
+- now we write code to display error state and loading state in Home.tsx
+we write its conditional code before the movie grid
+so loading is tru at starting so it will show Loading... and when the movies are loaded it 
+will not show
+
+- SEARCH BUTTON- NOW WE MAKE search part work so it searches any movie
+in place of the alert code in handleSubmit
+we write the code
+first thing to do is to make sure that user doesnt enter empty string
+and then we write if its loading then we cant search so we return from it as well
+and we write try ctahc finally block 
+try :we use the searchMovies fucntion from the api.ts and update movies state and set error
+as null
+catch: will catch any error we will console log the error and update error state
+in finally loading state will change to false
+
+-FAVOURITES
+Right now when we refresh the page the state resets. for favourites page we need to retain 
+the ones we favourite 
+So we use localStorage to save the movies and we also use a hook called useContext
+
+suppose we save the favourites in a state in App.tsx but MoviesCard want to access it so 
+one way to pass it to MoviesCard is by prop drilling
+eg-
+<App>
+    <Home favourites={favourites}>
+        <MovieCard favourites={favourites} />
+    </Home>
+</App>
+
+PROP DRILLING means passing data through multiple components just so a deeply nested 
+component can access it.
+
+in this example why the  home even needed to receive the favourites 
+and this is why we use useContext
+
+USECONTEXT allows components to to access the shared data without passing them through 
+intermediate components
+
+- so we start by making a seperate context file for favourite movies
+some notes for this in MovieContext file
+- Example- the BrowserRoute in main.tsx (not actually a context
+it is a router component that manages navigation and provides touting context to its 
+child components) works as a context which wraps the entire App and 
+gives it access to ue the ability to use slash routes and navigate through pages
+here the App is the children even without the reserved prop 'children'
+
+
+- now we write the return statement in the moviesprovider fucntion
+after which we start to write the logic 
+- we specify a state for favourites- then we start with localstorage logic
+- we use useeffect and first check whether there is anything in the localstorage
+- we use the key favourites in localStorage
+- all the favourite movies will be stores as a string  thats why we use jSON.parse()
+to convert the storedfavs which is in json string to Javscript Object
+- when we wnt to read what is in the localstorage we will convert json to javascript objext 
+
+-- .json() – Used with fetch() responses. It reads the response body and returns a Promise.
+- JSON.parse() – Converts an existing JSON string into a JavaScript value. It runs
+ synchronously.
+
+- we write another useEffect that stores the item after converting it to json string object
+- we write the three function - to add, to remove and to check
+- we use a value to pass into the movie provider so all its children can access it 
+// Now the typescript in favourites file part
+- for MovieContextType - // 1. Define the type of data that Context will share
+- Just see the file u have to learn the types
+
+- we go to app and in place of outermost div we use moviesprovider
+- Now we go to MovieCard.tsx and use the useContext for favourites function in that file
+- iffavourite fucntion is used to turn the favourite button change color
+we make change in the classname of the button and change its status to active
+and then update the favourite fucntion
+
+- after which we go to favourite .tsc to actually render the movies
+
