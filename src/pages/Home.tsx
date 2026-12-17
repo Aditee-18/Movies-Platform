@@ -70,7 +70,8 @@ function Home() {
                 className="search-input"
                 value={searchQuery}
                 onChange={(e:React.ChangeEvent<HTMLInputElement>)=>setSearchQuery(e.target.value)}></input>
-                <button type="submit" className="search-btn">🔍</button>
+                {/** aria-label gives the icon-only button a meaningful accessible name. */}
+                <button type="submit" className="search-btn" aria-label="Search movies">🔍</button>
             </form>
 
             {error && <div className="Error-msg">{error}</div>}

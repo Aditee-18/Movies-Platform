@@ -1,6 +1,11 @@
 
 name: CI Pipeline
 
+permissions:
+  contents: read #allows the workflow to read your repository.
+  security-events: write #allows CodeQL to upload security findings.
+  actions: read #allows access to workflow-related information.
+
 on:
   push:
     branches: [main]
@@ -23,9 +28,19 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+      
+      - name: Dependency Review
+        uses: actions/dependency-review-action@v4
+      
+      - name: Security audit
+        run: npm audit
 
       - name: Run lint
         run: npm run lint
 
       - name: Build project
         run: npm run build
+
+      
+      
+      

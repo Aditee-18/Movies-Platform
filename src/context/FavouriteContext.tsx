@@ -44,13 +44,14 @@ export const MovieProvider=({children}:MovieProviderProps)=>{
     }); //adding the type Movies removed the 
     //error line under id in below code
 
-    useEffect(()=>{
-        const storedFavs=localStorage.getItem("favourites")
+    //we dont need this as we are already loading local storage in the state
+    // useEffect(()=>{
+    //     const storedFavs=localStorage.getItem("favourites")
 
-        if(storedFavs){
-            setFavourites(JSON.parse(storedFavs))
-        }
-    },[])
+    //     if(storedFavs){
+    //         setFavourites(JSON.parse(storedFavs))
+    //     }
+    // },[])
      
     //only runs when favourites changes
     useEffect(()=>{
